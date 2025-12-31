@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Document, Tab } from "@/lib/types";
 import { MOCK_DOCS, MOCK_LOGS } from "@/lib/data";
 import GlobalHeader from "@/components/GlobalHeader";
@@ -19,6 +19,17 @@ export default function Home() {
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 25;
+
+  useEffect(() => {
+    const stored = localStorage.getItem("documents");
+    if (stored) {
+      setDocuments(JSON.parse(stored));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("documents", JSON.stringify(documents));
+  }, [documents]);
 
   // Filter logic
   const filteredDocs = useMemo(() => {
@@ -79,7 +90,7 @@ export default function Home() {
       description: desc || "No description provided.",
     };
     setDocuments([newDoc, ...documents]);
-    handleOpenDoc(newDoc);
+    // handleOpenDoc(newDoc);
     setIsModalOpen(false);
   };
 
