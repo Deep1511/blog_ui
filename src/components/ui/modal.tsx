@@ -6,9 +6,15 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   onCreate: (name: string, desc: string) => void;
+  activeLabel: string;
 }
 
-export default function CreateModal({ isOpen, onClose, onCreate }: ModalProps) {
+export default function CreateModal({
+  isOpen,
+  onClose,
+  onCreate,
+  activeLabel,
+}: ModalProps) {
   const [name, setName] = useState("");
   const [desc, setDesc] = useState("");
 
@@ -33,27 +39,27 @@ export default function CreateModal({ isOpen, onClose, onCreate }: ModalProps) {
           <X size={20} />
         </button>
 
-        <h2 className="text-xl font-semibold mb-6">New Document</h2>
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-6">
+          <span className="px-2 py-1 border border-gray-300 rounded-md">
+            {activeLabel}
+          </span>
+          <span className="text-gray-400">{">"}</span>
+          <span className="text-black font-medium">New</span>
+        </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Name
-            </label>
             <input
               type="text"
               placeholder="Give it a name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-black transition-colors text-sm"
+              className="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-black transition-colors text-sm placeholder:text-xl"
               autoFocus
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Description
-            </label>
             <textarea
               placeholder="Write description here"
               value={desc}
@@ -63,10 +69,17 @@ export default function CreateModal({ isOpen, onClose, onCreate }: ModalProps) {
           </div>
 
           <div className="flex justify-end space-x-3 pt-4">
-            <Button type="button" variant="ghost" onClick={onClose}>
-              Cancel
-            </Button>
-            <Button type="submit" disabled={!name.trim()}>
+            <Button
+              type="submit"
+              disabled={!name.trim()}
+              className="
+              bg-[#C7B76C] text-white
+              hover:bg-[#C7B76C]
+              disabled:bg-[#C7B76C]
+                disabled:opacity-50
+                disabled:cursor-not-allowed
+            "
+            >
               Create
             </Button>
           </div>

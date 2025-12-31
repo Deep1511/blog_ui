@@ -12,15 +12,10 @@ import CreateModal from "@/components/ui/modal";
 
 export default function Home() {
   const [documents, setDocuments] = useState<Document[]>(MOCK_DOCS);
-
-  // Tabs now only hold open documents, not static labels
   const [tabs, setTabs] = useState<Tab[]>([]);
-
-  // Default to 'home'
   const [activeTabId, setActiveTabId] = useState<string>("home");
+  const [activeLabel, setActiveLabel] = useState<string>("Label 5");
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // --- Search & Pagination State ---
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 25;
@@ -41,7 +36,6 @@ export default function Home() {
     currentPage * itemsPerPage
   );
 
-  // Handlers
   const handleTabSelect = (id: string) => {
     setActiveTabId(id);
     if (id === "home") {
@@ -53,7 +47,6 @@ export default function Home() {
   const handleTabClose = (id: string) => {
     const newTabs = tabs.filter((t) => t.id !== id);
     setTabs(newTabs);
-    // If we closed the active tab, switch back to Home
     if (activeTabId === id) {
       setActiveTabId("home");
     }
@@ -85,21 +78,17 @@ export default function Home() {
       status: "In use",
       description: desc || "No description provided.",
     };
-
     setDocuments([newDoc, ...documents]);
     handleOpenDoc(newDoc);
     setIsModalOpen(false);
   };
 
-  // View Logic: Check if we are on Home or a Document
   const isHomeView = activeTabId === "home";
 
   return (
     <div className="flex flex-col h-screen bg-white overflow-hidden text-gray-900">
-      {/* --- 1. GLOBAL HEADER --- */}
-      <GlobalHeader />
+      <GlobalHeader activeLabel={activeLabel} onLabelChange={setActiveLabel} />
 
-      {/* --- 2. NAVIGATION ROW --- */}
       <NavigationRow
         tabs={tabs}
         activeTabId={activeTabId}
@@ -108,18 +97,17 @@ export default function Home() {
         onNewClick={() => setIsModalOpen(true)}
       />
 
-      {/* --- MAIN CONTENT AREA --- */}
       <main className="flex-1 relative overflow-hidden bg-white flex flex-col">
         {isHomeView ? (
           <>
-            {/* --- 3. WORKSPACE HEADER --- */}
+            {/* Header */}
             <WorkspaceHeader
               searchTerm={searchTerm}
               onSearchChange={setSearchTerm}
               onNewClick={() => setIsModalOpen(true)}
             />
 
-            {/* --- 4. TABLE CONTENT --- */}
+            {/* Table */}
             <TableView
               documents={currentDocs}
               totalCount={filteredDocs.length}
@@ -140,11 +128,12 @@ export default function Home() {
         )}
       </main>
 
-      {/* --- MODAL --- */}
+      {/* Modal */}
       <CreateModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onCreate={handleCreateDoc}
+        activeLabel={activeLabel}
       />
     </div>
   );

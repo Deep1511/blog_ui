@@ -40,3 +40,7 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #d1d5db;
 }
+
+.clip-hexagon {
+  clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+}

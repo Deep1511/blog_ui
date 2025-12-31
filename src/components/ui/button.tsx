@@ -17,15 +17,17 @@ export default function Button({
 
   const variants = {
     primary:
-      "bg-black text-white hover:bg-gray-800 disabled:bg-gray-300 disabled:cursor-not-allowed",
+      "bg-[#C7B76C] text-white hover:bg-[#C7B76C] disabled:bg-[#C7B76C] disabled:opacity-50 disabled:cursor-not-allowed",
+
     secondary: "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50",
+
     ghost: "text-gray-500 hover:text-black hover:bg-gray-100",
   };
 
   return (
     <button
-      className={`${baseStyles} ${variants[variant]} ${className || ""}`}
       disabled={disabled}
+      className={`${baseStyles} ${variants[variant]} ${className || ""}`}
       {...props}
     >
       {children}

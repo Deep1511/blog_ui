@@ -1,4 +1,3 @@
-import React from "react";
 import { ActivityLog } from "@/lib/types";
 import { Activity } from "lucide-react";
 

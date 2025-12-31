@@ -1,9 +1,9 @@
-import React from "react";
 import {
   Search,
   SlidersHorizontal,
   ListFilter,
-  LayoutGrid,
+  ChevronDown,
+  Folder,
 } from "lucide-react";
 
 interface WorkspaceHeaderProps {
@@ -19,55 +19,51 @@ export default function WorkspaceHeader({
 }: WorkspaceHeaderProps) {
   return (
     <div className="px-6 py-6 border-b border-gray-200 bg-white shrink-0">
-      {/* Row 1: Workspace Name */}
-      <div className="mb-6">
-        <button className="flex items-center gap-1 text-gray-700 font-bold hover:text-black text-sm transition-colors cursor-pointer">
-          <span>Name of the Workspace</span>
-        </button>
-      </div>
-
-      {/* Row 2: Search and New Button */}
-      <div className="flex items-center justify-between gap-6 mb-4">
-        <div className="relative group flex-1 max-w-md">
-          <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-black transition-colors"
-            size={16}
-          />
-          <input
-            type="text"
-            placeholder="Search"
-            value={searchTerm}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
-          />
+      <div className="flex items-center justify-between mb-6 gap-4">
+        <div className="flex items-center gap-2 text-gray-900 font-bold text-lg group">
+          <button className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors shadow-sm whitespace-nowrap hover:text-black">
+            <Folder size={16} className="text-gray-400" />
+            Name of the Workspace
+            <ChevronDown
+              size={16}
+              className="text-gray-400 group-hover:text-gray-600 transition-colors"
+            />
+          </button>
         </div>
 
-        <button
-          onClick={onNewClick}
-          className="flex items-center gap-2 bg-black text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors shadow-sm shrink-0"
-        >
-          + New
-        </button>
+        <div className="flex items-center gap-3">
+          <div className="relative group w-72">
+            <Search
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-black transition-colors"
+              size={16}
+            />
+            <input
+              type="text"
+              placeholder="Search"
+              value={searchTerm}
+              onChange={(e) => onSearchChange(e.target.value)}
+              className="w-full pl-9 pr-4 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
+            />
+          </div>
+
+          <button
+            onClick={onNewClick}
+            className="flex items-center gap-2 bg-[#C7B76C] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors shadow-sm whitespace-nowrap"
+          >
+            + New
+          </button>
+        </div>
       </div>
 
-      {/* Row 3: Filter and Display */}
       <div className="flex items-center justify-between">
-        {/* Filter Button */}
-        <button
-          className="flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 bg-white
-               text-gray-700 shadow-sm hover:bg-gray-50 transition"
-        >
-          <ListFilter size={18} className="text-gray-600" />
-          <span className="font-medium">Filter</span>
+        <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 bg-white text-gray-700 shadow-sm hover:bg-gray-50 transition-colors">
+          <ListFilter size={16} className="text-gray-500" />
+          <span className="text-sm font-medium">Filter</span>
         </button>
 
-        {/* Display Button */}
-        <button
-          className="flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 bg-white
-               text-gray-700 shadow-sm hover:bg-gray-50 transition"
-        >
-          <SlidersHorizontal size={18} className="text-gray-600" />
-          <span className="font-medium">Display</span>
+        <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 bg-white text-gray-700 shadow-sm hover:bg-gray-50 transition-colors">
+          <SlidersHorizontal size={16} className="text-gray-500" />
+          <span className="text-sm font-medium">Display</span>
         </button>
       </div>
     </div>

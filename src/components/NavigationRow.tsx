@@ -1,4 +1,3 @@
-import React from "react";
 import { Home, Plus, X } from "lucide-react";
 import { Tab } from "@/lib/types";
 
@@ -29,7 +28,6 @@ export default function NavigationRow({
           }`}
         >
           <Home size={16} className="mr-2" />
-          <span>Home</span>
 
           {/* Active Indicator for Home */}
           {activeTabId === "home" && (
@@ -37,7 +35,7 @@ export default function NavigationRow({
           )}
         </button>
 
-        {/* --- DYNAMIC DOCUMENT TABS --- */}
+        {/* Dynamic Tabs */}
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -50,7 +48,6 @@ export default function NavigationRow({
           >
             {tab.name}
 
-            {/* Close button */}
             <span className="ml-2 text-gray-400 hover:text-gray-600">
               <X
                 size={12}
@@ -61,14 +58,13 @@ export default function NavigationRow({
               />
             </span>
 
-            {/* Active Indicator for Doc */}
+            {/* Active Indicator for Document */}
             {activeTabId === tab.id && (
               <div className="absolute bottom-0 left-0 w-full h-[2px] bg-black"></div>
             )}
           </button>
         ))}
 
-        {/* --- ADD ICON --- */}
         <button
           onClick={onNewClick}
           className="ml-4 p-2 text-gray-400 hover:text-black hover:bg-gray-100 rounded-full transition-colors shrink-0"
